@@ -67,6 +67,7 @@ production stylesheet in assets/built/screen.css using: npm run dev
 @import url('widgets/author.css');
 @import url('widgets/authors.css');
 @import url('widgets/footer.css');
+@import url('widgets/jobs.css');
 @import url('widgets/posts.css');
 @import url('widgets/recommendations.css');
 @import url('widgets/subscribe.css');
@@ -77,6 +78,7 @@ production stylesheet in assets/built/screen.css using: npm run dev
 @import url('sections/authors.css');
 @import url('sections/comments.css');
 @import url('sections/hero.css');
+@import url('sections/latest-job.css');
 @import url('sections/pricing.css');
 @import url('sections/recommendations.css');
 @import url('sections/tags.css');

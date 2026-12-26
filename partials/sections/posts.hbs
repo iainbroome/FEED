@@ -219,6 +219,13 @@
 							</div>
 						</article>
 					{{/match}}
+
+					{{!-- Latest job, below the first post on the homepage. --}}
+					{{#if @first}}
+						{{#is "home"}}
+							{{> "sections/latest-job"}}
+						{{/is}}
+					{{/if}}
 				{{/foreach}}
 			</div>
 

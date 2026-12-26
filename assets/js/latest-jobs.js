@@ -85,6 +85,8 @@ async function showLatestJobs() {
 		.sort((a, b) => Date.parse(b.created) - Date.parse(a.created));
 	if (!jobs.length) return;
 
+	const total = data.total || jobs.length;
+
 	containers.forEach((container) => {
 		const template = container.querySelector('template');
 		const list = container.querySelector('[data-latest-jobs-list]');
@@ -94,7 +96,7 @@ async function showLatestJobs() {
 			.forEach((job) => list.append(renderJob(template, job)));
 
 		container.querySelector('[data-latest-jobs-total]').textContent =
-			data.total > jobs.length ? data.total : '';
+			total > 1 ? total : '';
 		container.hidden = false;
 	});
 }

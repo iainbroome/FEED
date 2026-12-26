@@ -1,0 +1,50 @@
+/* Latest job, in a card below the first post on the homepage. */
+.latest-job {
+	margin-top: var(--layout--gap);
+	padding: calc(var(--layout--gap) - var(--spacing-2)) var(--layout--gap);
+	border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
+	border-radius: var(--radius-3);
+	background-color: color-mix(in srgb, var(--color-accent) 7%, transparent);
+
+	/* The sidebar lists the latest jobs at this width. */
+	@media (--breakpoint-md) {
+		display: none;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+
+	/* The theme only spaces posts that directly follow another post. */
+	& + article {
+		margin-top: var(--layout--gap);
+	}
+
+	h4 {
+		margin: var(--spacing-3) 0 0;
+		font-size: var(--font-h1);
+		font-weight: var(--font-weight-bold);
+	}
+
+	p {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-1) var(--spacing-7);
+		margin: var(--spacing-4) 0 var(--spacing-6);
+		font-size: var(--font-medium);
+	}
+}
+
+.latest-job-heading {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-4);
+	margin: 0;
+	font-size: var(--font-small);
+	font-weight: var(--font-weight-semibold);
+
+	> svg {
+		width: 1.4em;
+		height: 1.4em;
+	}
+}

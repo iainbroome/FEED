@@ -1,0 +1,21 @@
+{{!-- Latest job from the job board, for screens too narrow for the sidebar. Filled in and shown by assets/js/latest-jobs.js. --}}
+<aside class="latest-job" aria-labelledby="latest-job-heading" data-latest-jobs="1" hidden>
+	<h3 class="latest-job-heading" id="latest-job-heading"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 11H27V26H5V11Z M12 11V6H20V11 M5 18H27" stroke="currentcolor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> {{t "Latest job"}}</h3>
+
+	<div data-latest-jobs-list></div>
+
+	<a class="latest-jobs-all" href="{{@site.url}}/jobs/">{{{t "See all {count} jobs" count='<span data-latest-jobs-total></span>'}}}</a>
+
+	<template>
+		<div>
+			<h4><a data-job="title" target="_blank" rel="noopener"></a></h4>
+			<p>
+				<span data-job="org"></span>
+				<span data-job="places"></span>
+				<span data-job="types"></span>
+				<span data-job="salary"></span>
+				<span data-job="closes"></span>
+			</p>
+		</div>
+	</template>
+</aside>

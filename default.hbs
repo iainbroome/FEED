@@ -156,11 +156,6 @@
 							{{> "widgets/posts"}}
 						{{/get}}
 
-						{{!-- Latest jobs (homepage only). --}}
-						{{#is "home"}}
-							{{> "widgets/jobs"}}
-						{{/is}}
-
 						{{!-- Tags. --}}
 						{{#> "get-tags" setting=@custom.tags_list_widget}}
 							{{> "widgets/tags"}}

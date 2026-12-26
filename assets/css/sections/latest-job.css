@@ -6,11 +6,6 @@
 	border-radius: var(--radius-3);
 	background-color: color-mix(in srgb, var(--color-accent) 7%, transparent);
 
-	/* The sidebar lists the latest jobs at this width. */
-	@media (--breakpoint-md) {
-		display: none;
-	}
-
 	&[hidden] {
 		display: none;
 	}
@@ -47,4 +42,24 @@
 		width: 1.4em;
 		height: 1.4em;
 	}
+}
+
+.latest-job h4 > a,
+.latest-job-all {
+	color: var(--color-accent);
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+
+/* Same dark mode link colour as the site's Custom CSS. */
+:root[data-color-scheme='dark'] {
+	.latest-job h4 > a,
+	.latest-job-all {
+		color: #fd0;
+	}
+}
+
+.latest-job-all {
+	font-size: var(--font-medium);
+	font-weight: var(--font-weight-semibold);
 }

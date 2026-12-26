@@ -23,4 +23,4 @@ import './init-pvs';
 import './sidebar-sticky';
 import './navigation-dropdown';
 import './popover';
-import './latest-jobs';
+import './latest-job';

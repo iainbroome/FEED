@@ -55,7 +55,6 @@
   "#/portal/signin": "#/portal/signin",
   "post": "post",
   "page": "page",
-  "{icon} Latest jobs": "{icon} Latest jobs",
   "Latest job": "Latest job",
   "See all {count} jobs": "See all {count} jobs",
   "Read more": "Read more",

@@ -1,15 +1,14 @@
 /**
- * Latest jobs on the homepage: a list in the sidebar, and one job in a card
- * below the first post on screens too narrow for the sidebar.
- * The jobs come from the job board's Cloudflare Worker. If they can't load,
- * both places stay hidden.
+ * Latest job on the homepage, in a card below the first post.
+ * It comes from the job board's Cloudflare Worker. If it can't load, the card
+ * stays hidden.
  */
 const JOBS_URL = 'https://clc-bookmarks.iain-831.workers.dev/jobs.json';
 
 // Jobs with no closing date are hidden this many days after they were added.
 const MAX_AGE_DAYS = 30;
 
-const containers = document.querySelectorAll('[data-latest-jobs]');
+const card = document.querySelector('[data-latest-job]');
 
 function isLive(job) {
 	if (job.closes) {
@@ -54,12 +53,10 @@ function formatClosing(closes) {
 
 function renderJob(template, job) {
 	const item = template.content.cloneNode(true);
-	const places = formatPlaces(job.locations);
 	const details = {
 		title: job.title,
 		org: job.org,
-		places,
-		employer: [job.org, places].filter(Boolean).join(', '),
+		places: formatPlaces(job.locations),
 		types: (job.types || []).join(', '),
 		salary: job.salary,
 		closes: formatClosing(job.closes),
@@ -75,7 +72,7 @@ function renderJob(template, job) {
 	return item;
 }
 
-async function showLatestJobs() {
+async function showLatestJob() {
 	const response = await fetch(JOBS_URL);
 	if (!response.ok) throw new Error(`Request failed: ${response.status}`);
 
@@ -87,23 +84,17 @@ async function showLatestJobs() {
 
 	const total = data.total || jobs.length;
 
-	containers.forEach((container) => {
-		const template = container.querySelector('template');
-		const list = container.querySelector('[data-latest-jobs-list]');
-
-		jobs
-			.slice(0, Number(container.dataset.latestJobs))
-			.forEach((job) => list.append(renderJob(template, job)));
-
-		container.querySelector('[data-latest-jobs-total]').textContent =
-			total > 1 ? total : '';
-		container.hidden = false;
-	});
+	card
+		.querySelector('[data-latest-job-content]')
+		.append(renderJob(card.querySelector('template'), jobs[0]));
+	card.querySelector('[data-latest-job-total]').textContent =
+		total > 1 ? total : '';
+	card.hidden = false;
 }
 
-if (containers.length) {
-	showLatestJobs().catch((error) => {
-		// eslint-disable-next-line no-console -- helps to find out why the jobs are missing.
-		console.error('Latest jobs:', error);
+if (card) {
+	showLatestJob().catch((error) => {
+		// eslint-disable-next-line no-console -- helps to find out why the job is missing.
+		console.error('Latest job:', error);
 	});
 }

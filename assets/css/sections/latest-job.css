@@ -15,9 +15,10 @@
 		margin-top: var(--layout--gap);
 	}
 
+	/* Same size as the link post titles. */
 	h4 {
 		margin: var(--spacing-3) 0 0;
-		font-size: var(--font-h1);
+		font-size: var(--font-medium);
 		font-weight: var(--font-weight-bold);
 	}
 
